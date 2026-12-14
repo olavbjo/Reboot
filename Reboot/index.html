@@ -60,13 +60,19 @@
             <span>En formidler mellom kjøper og selger.<br />Ikke en tradisjonell nettbutikk.</span>
           </div>
         </div>
-        <div class="hero-visual" role="img" aria-label="Overskuddsmaterialer klare for gjenbruk">
-          <div class="image-wash"></div>
-          <div class="visual-caption">
-            <span class="caption-icon" aria-hidden="true">↻</span>
-            <span><strong>Materialer med mer å gi</strong><small>En ny mulighet begynner her</small></span>
-          </div>
-          <span class="image-index">01 / OMBRUK</span>
+        <div class="hero-carousel" id="hero-carousel">
+          <a class="hero-visual" href="#materialer-til-salg" aria-label="Se publiserte materialer til salgs">
+            <img class="hero-listing-image" id="hero-listing-image" alt="" hidden />
+            <div class="image-wash"></div>
+            <div class="visual-caption">
+              <span class="caption-icon" aria-hidden="true">↻</span>
+              <span><strong>Materialer med mer å gi</strong><small>Trykk for å se publiserte annonser</small></span>
+            </div>
+            <span class="image-index" id="hero-carousel-index">PUBLISERTE ANNONSER</span>
+          </a>
+          <button class="hero-carousel-toggle" id="hero-carousel-toggle" type="button" aria-controls="hero-listing-image" hidden>
+            Pause
+          </button>
         </div>
       </section>
 
@@ -271,7 +277,7 @@
         <div>
           <p class="eyebrow"><span class="eyebrow-dot"></span> La oss finne ut av det</p>
           <h2>Har du noe til overs,<br />eller leter du etter noe?</h2>
-          <p class="closing-note">Kontaktinformasjon legges til når den er klar.</p>
+          <p class="closing-note">Ta kontakt på <a href="mailto:post@rebootub.no">post@rebootub.no</a>.</p>
         </div>
         <a class="button button-dark" href="#kjop-selg">Se hvordan Reboot kan hjelpe <span aria-hidden="true">→</span></a>
       </section>
@@ -456,17 +462,13 @@
       <div class="marketplace-contact-content">
         <div class="contact-item">
           <label>E-post:</label>
-          <p id="contact-reboot-email">kontakt@reboot.no</p>
-        </div>
-        <div class="contact-item">
-          <label>Telefon:</label>
-          <p id="contact-reboot-phone">+47 XXX XX XXX</p>
+          <p id="contact-reboot-email"><a href="mailto:post@rebootub.no">post@rebootub.no</a></p>
         </div>
       </div>
       <p class="marketplace-contact-note">Ta kontakt med Reboot for å diskutere materialene og avtale videre dialog med selger.</p>
     </dialog>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js"></script>
-    <script src="main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="main.js" defer></script>
   </body>
 </html>

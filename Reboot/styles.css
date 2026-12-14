@@ -40,10 +40,11 @@ button { font: inherit; }
 .eyebrow-dot { width: 7px; height: 7px; display: inline-block; margin: 0 8px 1px 0; border-radius: 50%; background: #88aa69; }
 h1, h2, h3, p { margin-top: 0; }
 h1, h2, h3 { font-family: "Manrope", sans-serif; }
-.hero h1 { max-width: 520px; margin-bottom: 21px; color: var(--navy); font-size: clamp(42px, 5vw, 63px); font-weight: 700; letter-spacing: -3.5px; line-height: 1.08; }
+.hero h1 { max-width: 520px; margin-bottom: 21px; color: var(--navy); font-size: clamp(40px, 4.4vw, 54px); font-weight: 700; letter-spacing: -2.5px; line-height: 1.12; }
 .hero h1 span { color: var(--blue); }
 .hero-lead { max-width: 425px; margin-bottom: 28px; color: #627078; font-size: 16px; line-height: 1.75; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-actions .button { min-height: 58px; padding-inline: 22px; font-size: 14px; }
 .button { min-height: 49px; display: inline-flex; align-items: center; justify-content: center; gap: 18px; padding: 0 18px; border: 1px solid transparent; border-radius: 5px; font-size: 12px; font-weight: 700; transition: background .2s ease, transform .2s ease; }
 .button:hover { transform: translateY(-2px); }
 .button-dark { background: var(--navy); color: white; }
@@ -52,14 +53,21 @@ h1, h2, h3 { font-family: "Manrope", sans-serif; }
 .button-light:hover { background: white; }
 .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 36px; color: #718087; font-size: 11px; line-height: 1.65; }
 .note-icon { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid #dfe3dd; border-radius: 50%; color: #718e59; font-size: 17px; }
-.hero-visual { position: relative; height: 460px; overflow: hidden; border-radius: 4px; background: #b7aa93 url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=85") center 48% / cover; }
+.hero-carousel { position: relative; height: 460px; overflow: hidden; border-radius: 4px; background: #b7aa93; }
+.hero-visual { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: inherit; background: #b7aa93; }
+.hero-listing-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .4s ease, transform .7s ease; }
+.hero-listing-image[hidden] { display: none; }
+.hero-listing-image.is-transitioning { opacity: 0; }
+.hero-visual:hover .hero-listing-image { transform: scale(1.025); }
 .image-wash { position: absolute; inset: 0; background: linear-gradient(180deg,rgba(18,35,48,.03) 42%,rgba(18,35,48,.48) 100%); }
-.visual-caption { position: absolute; bottom: 23px; left: 23px; display: flex; align-items: center; gap: 12px; color: white; }
+.visual-caption { position: absolute; right: 120px; bottom: 23px; left: 23px; display: flex; align-items: center; gap: 12px; color: white; }
 .caption-icon { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; font-size: 20px; }
 .visual-caption strong, .visual-caption small { display: block; }
 .visual-caption strong { margin-bottom: 4px; font-size: 12px; }
 .visual-caption small { color: rgba(255,255,255,.72); font-size: 10px; }
 .image-index { position: absolute; top: 20px; right: 20px; color: rgba(255,255,255,.9); font-size: 9px; font-weight: 700; letter-spacing: 1.4px; }
+.hero-carousel-toggle { position: absolute; z-index: 2; right: 20px; bottom: 20px; min-height: 34px; padding: 0 12px; border: 1px solid rgba(255,255,255,.65); border-radius: 3px; background: rgba(18,35,48,.72); color: white; cursor: pointer; font-size: 10px; font-weight: 700; }
+.hero-carousel-toggle:hover { background: var(--navy); }
 
 .intro-strip { background: #eeefeb; }
 .intro-inner { min-height: 205px; display: grid; grid-template-columns: .75fr 2fr; align-items: center; gap: 50px; }
@@ -293,7 +301,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .hero { min-height: unset; gap: 30px; padding-block: 52px; }
   .hero-copy { padding-left: 0; }
   .hero h1 { font-size: clamp(39px, 6vw, 54px); }
-  .hero-visual { height: 390px; }
+  .hero-carousel { height: 390px; }
   .exchange-inner { grid-template-columns: 1fr; gap: 35px; }
   .exchange-heading > p:last-child { max-width: 500px; }
   .request-panel { padding: 23px; }
@@ -306,9 +314,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 620px) {
   .container { width: calc(100% - 40px); }
   .hero { grid-template-columns: 1fr; padding-block: 43px 48px; }
-  .hero h1 { max-width: 450px; font-size: clamp(43px, 12vw, 60px); }
+  .hero h1 { max-width: 450px; font-size: clamp(40px, 10vw, 52px); }
   .hero-lead { font-size: 14px; }
-  .hero-visual { height: 310px; }
+  .hero-carousel { height: 310px; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .button { width: 100%; }
   .hero-note { margin-top: 23px; }

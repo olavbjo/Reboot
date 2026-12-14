@@ -16,6 +16,9 @@ const authTabsContainer = document.querySelector("#auth-tabs");
 const navAuth = document.querySelector("#nav-auth");
 const authSessionState = document.querySelector("#auth-session-state");
 const marketplaceContactDialog = document.querySelector("#marketplace-contact-dialog");
+const heroListingImage = document.querySelector("#hero-listing-image");
+const heroCarouselIndexLabel = document.querySelector("#hero-carousel-index");
+const heroCarouselToggle = document.querySelector("#hero-carousel-toggle");
 const supabaseConfig = window.REBOOT_SUPABASE_CONFIG;
 const supabaseSdk = window.supabase;
 const supabaseClient =
@@ -43,6 +46,9 @@ const submissionNoticeStoragePrefix = "reboot:submission-notice:";
 let submissionNoticeTimeout = null;
 let submissionNoticeStorageKey = null;
 let currentSession = null;
+let heroCarouselSlides = [];
+let heroCarouselIndex = 0;
+let heroCarouselTimer = null;
 let activeRequestType = "purchase";
 
 menuToggle.addEventListener("click", () => {
@@ -86,7 +92,11 @@ for (const tab of requestTabs) {
 }
 
 for (const link of requestLinks) {
-  link.addEventListener("click", () => setActiveRequest(link.dataset.form, false));
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+    setActiveRequest(link.dataset.form, false);
+    document.querySelector("#foresporsel").scrollIntoView({ behavior: "smooth" });
+  });
 }
 
 function setFormStatus(type, message, kind = "notice") {
@@ -520,7 +530,7 @@ async function submitRequest(form) {
       draftWarning = " Kladden kunne ikke slettes fra denne nettleseren.";
     }
     setFormStatus(type, `Forespørselen er sendt. Referanse: ${data.id}.${draftWarning}${noticeWarning}`, "success");
-    successDialog.show();
+    successDialog.showModal();
   } catch (error) {
     let cleanupMessage = "";
     if (!insertStarted && uploadedPaths.length) {
@@ -846,6 +856,64 @@ successDialog.addEventListener("click", (event) => {
 });
 
 // Marketplace functionality
+function showHeroCarouselSlide() {
+  const listing = heroCarouselSlides[heroCarouselIndex];
+  if (!listing || !heroListingImage) return;
+
+  heroListingImage.classList.add("is-transitioning");
+  window.setTimeout(() => {
+    heroListingImage.src = listing.imageUrl;
+    heroListingImage.alt = `Bilde av ${listing.material || "publiserte materialer"}`;
+    heroListingImage.hidden = false;
+    if (heroCarouselIndexLabel) {
+      heroCarouselIndexLabel.textContent =
+        `${String(heroCarouselIndex + 1).padStart(2, "0")} / ${String(heroCarouselSlides.length).padStart(2, "0")}`;
+    }
+    window.requestAnimationFrame(() => heroListingImage.classList.remove("is-transitioning"));
+  }, 180);
+}
+
+function setHeroCarouselPlaying(playing) {
+  window.clearInterval(heroCarouselTimer);
+  heroCarouselTimer = null;
+  if (!heroCarouselToggle) return;
+
+  const canPlay = heroCarouselSlides.length > 1;
+  heroCarouselToggle.hidden = !canPlay;
+  if (!canPlay) return;
+
+  if (playing) {
+    heroCarouselToggle.textContent = "Pause";
+    heroCarouselToggle.setAttribute("aria-label", "Sett bildevisningen på pause");
+    heroCarouselTimer = window.setInterval(() => {
+      if (document.hidden) return;
+      heroCarouselIndex = (heroCarouselIndex + 1) % heroCarouselSlides.length;
+      showHeroCarouselSlide();
+    }, 5000);
+  } else {
+    heroCarouselToggle.textContent = "Start rullering";
+    heroCarouselToggle.setAttribute("aria-label", "Start rullerende bildevisning");
+  }
+}
+
+function initHeroCarousel(slides) {
+  heroCarouselSlides = slides;
+  heroCarouselIndex = 0;
+  if (!slides.length) {
+    if (heroListingImage) heroListingImage.hidden = true;
+    setHeroCarouselPlaying(false);
+    return;
+  }
+
+  showHeroCarouselSlide();
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setHeroCarouselPlaying(!prefersReducedMotion);
+}
+
+heroCarouselToggle?.addEventListener("click", () => {
+  setHeroCarouselPlaying(heroCarouselTimer === null);
+});
+
 async function initMarketplace() {
   const listingsContainer = document.querySelector("#marketplace-listings");
   if (!listingsContainer || !supabaseClient) return;
@@ -861,11 +929,13 @@ async function initMarketplace() {
     if (error) {
       console.error('Error loading marketplace listings:', error);
       listingsContainer.innerHTML = '';
+      initHeroCarousel([]);
       return;
     }
 
     if (!listings || listings.length === 0) {
       listingsContainer.innerHTML = '';
+      initHeroCarousel([]);
       return;
     }
 
@@ -894,10 +964,13 @@ async function initMarketplace() {
           ...listing,
           material: listing.material_type || listing.product_name,
           price_range: listing.desired_price || 'Pris forhandles',
-          imageUrl: imageUrl || 'https://via.placeholder.com/300x200?text=Ingen+bilde'
+          imageUrl: imageUrl || 'https://via.placeholder.com/300x200?text=Ingen+bilde',
+          hasImage: Boolean(imageUrl)
         };
       })
     );
+
+    initHeroCarousel(listingsWithImages.filter(listing => listing.hasImage));
 
     // Render annonser
     listingsContainer.innerHTML = listingsWithImages.map(listing => `
@@ -934,9 +1007,20 @@ marketplaceContactDialog?.addEventListener("click", (event) => {
   if (event.target === marketplaceContactDialog) marketplaceContactDialog.close();
 });
 
-// Initialize marketplace on page load
-document.addEventListener("DOMContentLoaded", () => {
-  initMarketplace();
+// Initialize marketplace on page load (wait for Supabase to be ready)
+document.addEventListener("DOMContentLoaded", async () => {
+  // Wait for Supabase to be initialized
+  let attempts = 0;
+  while (!supabaseClient && attempts < 20) {
+    await new Promise(resolve => setTimeout(resolve, 100));
+    attempts++;
+  }
+  
+  if (supabaseClient) {
+    initMarketplace();
+  } else {
+    console.warn('Supabase client not initialized');
+  }
 });
 
 window.addEventListener("pagehide", () => {
