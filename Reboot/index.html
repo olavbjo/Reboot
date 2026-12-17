@@ -76,49 +76,16 @@
         </div>
       </section>
 
-      <section class="intro-strip" id="om-reboot">
-        <div class="container intro-inner">
-          <p class="eyebrow">Hvorfor Reboot?</p>
-          <p class="intro-statement">
-            Brukbare materialer blir ofte til overs. Samtidig leter noen andre etter akkurat
-            det samme. <span>Vi hjelper dem med å finne hverandre.</span>
-          </p>
+      <section class="marketplace-section section-pad container" id="materialer-til-salg">
+        <div class="marketplace-header">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Se hva som er tilgjengelig</p>
+          <h2>Materialer til salg</h2>
+          <p>Finn materialer som andre ønsker å selge. Trykk "Interessert" for å komme i kontakt.</p>
+        </div>
+        <div class="marketplace-grid" id="marketplace-listings">
+          <!-- Listings legges inn av JavaScript -->
         </div>
       </section>
-
-      <section class="how-section section-pad container" id="slik-fungerer-det">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Fra overskudd til mulighet</p>
-            <h2>En god forbindelse<br />starter enkelt.</h2>
-          </div>
-          <p class="section-aside">
-            Vi tar imot forespørsler og ser etter mulige forbindelser. Du trenger ikke lete
-            alene.
-          </p>
-        </div>
-        <div class="steps">
-          <article class="step-card">
-            <span class="step-number">01</span>
-            <span class="step-icon" aria-hidden="true">⌕</span>
-            <h3>Fortell oss hva du trenger</h3>
-            <p>Ser du etter materialer, eller har du noe til overs? Start med en enkel forespørsel.</p>
-          </article>
-          <article class="step-card">
-            <span class="step-number">02</span>
-            <span class="step-icon" aria-hidden="true">⤳</span>
-            <h3>Vi ser etter en match</h3>
-            <p>Reboot undersøker om det finnes en aktuell kjøper eller selger for materialene.</p>
-          </article>
-          <article class="step-card">
-            <span class="step-number">03</span>
-            <span class="step-icon" aria-hidden="true">↗</span>
-            <h3>Partene kommer i kontakt</h3>
-            <p>Vi hjelper med å koble partene, slik at materialene kan få en ny mulighet.</p>
-          </article>
-        </div>
-      </section>
-
 
       <section class="request-section section-pad container" id="foresporsel">
         <div class="section-heading">
@@ -213,7 +180,7 @@
                 <label class="form-field">Tilstand og kvalitet <span>*</span><input name="condition" required placeholder="Beskriv tilstand og kvalitet" /></label>
                 <label class="form-field form-field-wide">Beskrivelse <small>Valgfritt</small><textarea name="description" rows="3" placeholder="Annen nyttig informasjon om materialene"></textarea></label>
                 <label class="form-field">Lokasjon eller hentested <span>*</span><input name="location" autocomplete="address-level2" required placeholder="Sted eller postnummer" /></label>
-                <label class="form-field">Ønsket pris <small>Valgfritt</small><input name="price" type="number" min="0" step="0.01" placeholder="Beløp i kroner" /></label>
+                <label class="form-field">Ønsket pris (kr) <small>Valgfritt</small><input name="price" type="number" min="0" step="0.01" placeholder="Beløp i kroner" /></label>
                 <label class="form-check"><input name="priceNegotiable" type="checkbox" /><span>Prisen kan forhandles</span></label>
                 <label class="form-field">Når kan materialene hentes? <small>Valgfritt</small><input name="availableFrom" type="date" /></label>
                 <label class="form-field">Eventuell hentefrist <small>Valgfritt</small><input name="pickupDeadline" type="date" /></label>
@@ -242,14 +209,48 @@
         </div>
       </section>
 
-      <section class="marketplace-section section-pad container" id="materialer-til-salg">
-        <div class="marketplace-header">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> Se hva som er tilgjengelig</p>
-          <h2>Materialer til salg</h2>
-          <p>Finn materialer som andre ønsker å selge. Trykk "Interessert" for å komme i kontakt.</p>
+      <section class="how-section section-pad" id="slik-fungerer-det">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Fra overskudd til mulighet</p>
+              <h2>En god forbindelse<br />starter enkelt.</h2>
+            </div>
+            <p class="section-aside">
+              Vi tar imot forespørsler og ser etter mulige forbindelser. Du trenger ikke lete
+              alene.
+            </p>
+          </div>
+          <div class="steps">
+            <article class="step-card">
+              <span class="step-number">01</span>
+              <span class="step-icon" aria-hidden="true">⌕</span>
+              <h3>Fortell oss hva du trenger</h3>
+              <p>Ser du etter materialer, eller har du noe til overs? Start med en enkel forespørsel.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-number">02</span>
+              <span class="step-icon" aria-hidden="true">⤳</span>
+              <h3>Vi ser etter en match</h3>
+              <p>Reboot undersøker om det finnes en aktuell kjøper eller selger for materialene.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-number">03</span>
+              <span class="step-icon" aria-hidden="true">↗</span>
+              <h3>Partene kommer i kontakt</h3>
+              <p>Vi hjelper med å koble partene, slik at materialene kan få en ny mulighet.</p>
+            </article>
+          </div>
         </div>
-        <div class="marketplace-grid" id="marketplace-listings">
-          <!-- Listings legges inn av JavaScript -->
+      </section>
+
+      <section class="intro-strip" id="om-reboot">
+        <div class="container intro-inner">
+          <p class="eyebrow">Hvorfor Reboot?</p>
+          <p class="intro-statement">
+            Brukbare materialer blir ofte til overs. Samtidig leter noen andre etter akkurat
+            det samme. <span>Vi hjelper dem med å finne hverandre.</span>
+          </p>
         </div>
       </section>
 

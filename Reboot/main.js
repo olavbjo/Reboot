@@ -914,6 +914,15 @@ heroCarouselToggle?.addEventListener("click", () => {
   setHeroCarouselPlaying(heroCarouselTimer === null);
 });
 
+function formatMarketplacePrice(price) {
+  if (price === null || price === "") return "Pris forhandles";
+
+  const amount = Number(price);
+  if (!Number.isFinite(amount)) return price;
+
+  return new Intl.NumberFormat("nb-NO", { style: "currency", currency: "NOK" }).format(amount);
+}
+
 async function initMarketplace() {
   const listingsContainer = document.querySelector("#marketplace-listings");
   if (!listingsContainer || !supabaseClient) return;
@@ -963,7 +972,7 @@ async function initMarketplace() {
         return {
           ...listing,
           material: listing.material_type || listing.product_name,
-          price_range: listing.desired_price || 'Pris forhandles',
+          price_range: formatMarketplacePrice(listing.desired_price),
           imageUrl: imageUrl || 'https://via.placeholder.com/300x200?text=Ingen+bilde',
           hasImage: Boolean(imageUrl)
         };

@@ -69,7 +69,8 @@ h1, h2, h3 { font-family: "Manrope", sans-serif; }
 .hero-carousel-toggle { position: absolute; z-index: 2; right: 20px; bottom: 20px; min-height: 34px; padding: 0 12px; border: 1px solid rgba(255,255,255,.65); border-radius: 3px; background: rgba(18,35,48,.72); color: white; cursor: pointer; font-size: 10px; font-weight: 700; }
 .hero-carousel-toggle:hover { background: var(--navy); }
 
-.intro-strip { background: #eeefeb; }
+.how-section { background: #dcebf5; }
+.intro-strip { background: #eaf2f7; }
 .intro-inner { min-height: 205px; display: grid; grid-template-columns: .75fr 2fr; align-items: center; gap: 50px; }
 .intro-inner .eyebrow { margin: 0; }
 .intro-statement { max-width: 770px; margin: 0; color: var(--navy); font: 600 clamp(20px, 2.5vw, 30px)/1.5 "Manrope", sans-serif; letter-spacing: -.8px; }
@@ -162,6 +163,7 @@ h1, h2, h3 { font-family: "Manrope", sans-serif; }
 .password-field { position: relative; }
 .password-input-wrapper { position: relative; display: flex; align-items: center; }
 .password-input-wrapper input { width: 100%; min-height: 43px; margin-top: 8px; padding: 10px 40px 10px 12px; border: 1px solid #dfe3df; border-radius: 3px; outline: none; background: #fff; color: var(--ink); font: 400 12px "DM Sans", sans-serif; }
+.password-input-wrapper input::-ms-reveal, .password-input-wrapper input::-ms-clear { display: none; }
 .password-input-wrapper input:focus { border-color: #8398e8; box-shadow: 0 0 0 3px rgba(104,136,247,.12); }
 .password-toggle { position: absolute; right: 10px; background: none; border: none; cursor: pointer; padding: 4px 6px; font-size: 18px; color: #536169; display: flex; align-items: center; justify-content: center; }
 .password-toggle:hover { color: #354752; }
